@@ -99,7 +99,7 @@ static void h2get_frame_render_headers(struct h2get_mruby_frame *h2g_frame, stru
 static void h2get_frame_render_window_update(struct h2get_mruby_frame *h2g_frame, struct h2get_buf *out)
 {
     char *payload = h2g_frame->payload;
-    h2get_buf_printf(out, "\n\tincrement => %lu", ntohl(*(uint32_t *)payload) >> 1);
+    h2get_buf_printf(out, "\n\tincrement => %lu", ntohl(*(uint32_t *)payload) & 0x7fffffff);
 }
 
 static void render_payload(struct h2get_buf *out, void *buf, int len)
