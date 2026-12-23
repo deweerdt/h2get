@@ -550,7 +550,7 @@ int h2get_conn_send_windows_update(struct h2get_conn *conn, uint32_t stream_id, 
     wu.h.len = sizetoh2len(sizeof(wu.wu));
     wu.h.type = H2GET_HEADERS_WINDOW_UPDATE;
     wu.h.stream_id = htonl(stream_id) >> 1;
-    wu.wu.increment = htonl(increment);
+    wu.wu.increment = htonl(increment & 0x7fffffff);
 
     if (conn->state < H2GET_CONN_STATE_CONNECT) {
         *err = "Not connected";

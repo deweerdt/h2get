@@ -308,8 +308,7 @@ struct h2get_h2_setting {
 } __attribute__((packed));
 
 struct h2get_h2_window_update {
-    unsigned int reserved : 1;
-    unsigned int increment : 31;
+    uint32_t increment; /* network byte order; the most significant bit is reserved */
 } __attribute__((packed));
 
 struct h2get_h2_priority {

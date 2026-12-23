@@ -1062,7 +1062,7 @@ static mrb_value h2get_mruby_frame_increment(mrb_state *mrb, mrb_value self)
 
     h2g_frame = mrb_data_get_ptr(mrb, self, &h2get_mruby_frame_type);
     if (h2g_frame->header.type == H2GET_HEADERS_WINDOW_UPDATE) {
-        return mrb_fixnum_value(ntohl(*(uint32_t *)h2g_frame->payload));
+        return mrb_fixnum_value(ntohl(*(uint32_t *)h2g_frame->payload) & 0x7fffffff);
     } else {
         mrb_raise(mrb, E_ARGUMENT_ERROR, "Frame type must be WINDOW_UPDATE");
         return mrb_nil_value();
